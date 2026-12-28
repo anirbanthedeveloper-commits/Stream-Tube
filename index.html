@@ -1,188 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StreamTube — Cinema</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <meta name="description" content="StreamTube — a faster, cleaner way to watch YouTube videos and Shorts." />
+  <title>StreamTube — Watch better</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-  <!-- Ambient cinema background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="glow glow-3"></div>
   </div>
 
-  <!-- Top Navigation -->
+  <!-- Top bar -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menuBtn" class="icon-btn" aria-label="Toggle sidebar" title="Toggle menu">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="15" y2="17" />
-        </svg>
-      </button>
-
+      <button id="menuBtn" class="icon-btn" aria-label="Toggle menu" title="Menu" data-icon="menu"
+        data-icon-size="20"></button>
       <a href="#" id="logoBtn" class="logo" aria-label="StreamTube Home">
-        <span class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M7 5.2v13.6c0 .8.9 1.3 1.6.9l10.8-6.8c.7-.4.7-1.4 0-1.8L8.6 4.3C7.9 3.9 7 4.4 7 5.2z" />
-          </svg>
-        </span>
+        <span class="logo-mark" aria-hidden="true" data-icon="play" data-icon-size="16"></span>
         <span class="logo-text">Stream<span>Tube</span></span>
       </a>
     </div>
 
     <div class="search-wrap">
       <form id="searchForm" class="search-form" role="search">
-        <svg class="search-leading-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="20" y1="20" x2="16.2" y2="16.2" />
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search videos, creators, music..."
-          autocomplete="off"
-        />
+        <span class="search-leading-icon" data-icon="search" data-icon-size="17"></span>
+        <input id="searchInput" type="text" placeholder="Search videos, creators, music..." autocomplete="off"
+          aria-label="Search" />
         <kbd class="search-kbd">/</kbd>
+        <button type="button" id="micBtn" class="mini-icon-btn hidden" title="Search by voice"
+          aria-label="Search by voice" data-icon="mic" data-icon-size="17"></button>
         <button type="submit" class="search-btn" aria-label="Search">Search</button>
       </form>
       <div id="searchDropdown" class="search-dropdown hidden"></div>
     </div>
 
     <div class="topbar-right">
-      <button id="surpriseBtn" class="icon-btn" title="Surprise me — play a random video" aria-label="Play random video">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="16 3 21 3 21 8" />
-          <line x1="4" y1="20" x2="21" y2="3" />
-          <polyline points="21 16 21 21 16 21" />
-          <line x1="15" y1="15" x2="21" y2="21" />
-          <line x1="4" y1="4" x2="9" y2="9" />
-        </svg>
+      <button id="surpriseBtn" class="icon-btn" title="Surprise me — play a random video"
+        aria-label="Play a random video" data-icon="shuffle" data-icon-size="19"></button>
+      <div class="popover-wrap">
+        <button id="accentBtn" class="icon-btn" title="Change colour" aria-label="Change colour" data-icon="palette"
+          data-icon-size="19"></button>
+        <div id="accentPopover" class="popover hidden" role="menu" aria-label="Colour themes"></div>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Light / dark" aria-label="Switch light or dark mode">
+        <span id="themeIconSun" data-icon="sun" data-icon-size="19"></span>
+        <span id="themeIconMoon" class="hidden" data-icon="moon" data-icon-size="19"></span>
       </button>
-
-      <button id="themeBtn" class="icon-btn" title="Switch theme" aria-label="Switch theme">
-        <svg id="themeIconSun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-        <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      </button>
-
-      <button id="apiKeyBtn" class="api-status-btn" title="Manage YouTube API Key">
+      <button id="helpBtn" class="icon-btn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"
+        data-icon="keyboard" data-icon-size="19"></button>
+      <button id="apiKeyBtn" class="api-status-btn hidden" title="Manage YouTube API key">
         <span id="apiDot" class="status-dot"></span>
         <span id="apiBtnLabel">Connect API</span>
       </button>
     </div>
   </header>
 
+  <div id="sidebarScrim" class="sidebar-scrim"></div>
+
   <div class="layout">
-    <!-- Sidebar -->
     <aside id="sidebar" class="sidebar" aria-label="Main navigation">
       <div class="nav-group">
         <div class="nav-section-label">Discover</div>
-        <button class="nav-item active" data-view="home" title="Home">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z" />
-          </svg>
-          <span>Home</span>
-        </button>
-
-        <button class="nav-item" data-view="shorts" title="Shorts">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2L4.5 13h6.5l-1 9L19.5 11H13l0-9z" />
-          </svg>
-          <span>Shorts</span>
-        </button>
+        <button class="nav-item active" data-view="home" title="Home" data-icon="home"
+          data-icon-size="19"><span>Home</span></button>
+        <button class="nav-item" data-view="shorts" title="Shorts" data-icon="bolt"
+          data-icon-size="19"><span>Shorts</span></button>
       </div>
-
       <div class="nav-divider"></div>
-
       <div class="nav-group">
         <div class="nav-section-label">Library</div>
-        <button class="nav-item" data-view="history" title="History">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M12 7v5l3.5 2" />
-          </svg>
-          <span>History</span>
-          <em class="nav-count" id="countHistory"></em>
-        </button>
-
-        <button class="nav-item" data-view="later" title="Watch Later">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-          </svg>
-          <span>Watch Later</span>
-          <em class="nav-count" id="countLater"></em>
-        </button>
-
-        <button class="nav-item" data-view="liked" title="Liked Videos">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20.5s-7.5-4.6-9.5-9A5.4 5.4 0 0 1 12 6.8a5.4 5.4 0 0 1 9.5 4.7c-2 4.4-9.5 9-9.5 9z" />
-          </svg>
-          <span>Liked</span>
-          <em class="nav-count" id="countLiked"></em>
-        </button>
+        <button class="nav-item" data-view="history" title="History" data-icon="history"
+          data-icon-size="19"><span>History</span><em class="nav-count" id="countHistory"></em></button>
+        <button class="nav-item" data-view="later" title="Watch Later" data-icon="clock" data-icon-size="19"><span>Watch
+            Later</span><em class="nav-count" id="countLater"></em></button>
+        <button class="nav-item" data-view="liked" title="Liked" data-icon="heart"
+          data-icon-size="19"><span>Liked</span><em class="nav-count" id="countLiked"></em></button>
       </div>
-
       <div class="nav-divider"></div>
-
+      <div class="nav-group">
+        <div class="nav-section-label">Following</div>
+        <div id="followNavList" class="playlist-nav-list"></div>
+      </div>
+      <div class="nav-divider"></div>
       <div class="nav-group">
         <div class="nav-section-row">
           <div class="nav-section-label">Playlists</div>
-          <button id="newPlaylistBtn" class="mini-icon-btn" title="New playlist" aria-label="Create playlist">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-          </button>
+          <button id="newPlaylistBtn" class="mini-icon-btn" title="New playlist" aria-label="Create playlist"
+            data-icon="plus" data-icon-size="15"></button>
         </div>
         <div id="playlistNavList" class="playlist-nav-list"></div>
       </div>
-
       <div class="sidebar-footer">
         <div class="mini-card">
-          <div class="mini-card-title">Cinema Engine</div>
-          <p class="mini-card-copy">Auto-scroll, mini-player, playlists &amp; live comments. Zero tracking.</p>
+          <div class="mini-card-title">No account needed</div>
+          <p class="mini-card-copy">Your history, likes, follows and playlists stay on this device. Press <b>?</b> for
+            shortcuts.</p>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="main">
-      <div class="section-header">
+    <main id="main" class="main">
+      <div id="sectionHeader" class="section-header">
         <div>
           <h1 id="pageTitle" class="page-title">Discover</h1>
-          <p id="pageSubtitle" class="page-subtitle">Trending videos curated in real time from YouTube</p>
+          <p id="pageSubtitle" class="page-subtitle"></p>
         </div>
         <div id="headerActions" class="header-actions"></div>
       </div>
 
-      <!-- Categories & Smart Filters -->
+      <section id="channelHeader" class="channel-header hidden" aria-label="Channel"></section>
+
       <div id="controlsBar" class="controls-bar">
         <div id="chipsBar" class="chips-bar" role="tablist" aria-label="Categories"></div>
         <div id="filtersRow" class="filters-row">
+          <select id="regionSelect" class="filter-select" aria-label="Country"></select>
           <select id="sortSelect" class="filter-select" aria-label="Sort results">
             <option value="relevance">Sort: Default</option>
-            <option value="viewCount">Most Viewed</option>
-            <option value="date">Newest First</option>
+            <option value="viewCount">Most viewed</option>
+            <option value="date">Newest first</option>
           </select>
-          <select id="durationSelect" class="filter-select" aria-label="Filter by duration">
-            <option value="any">Any Length</option>
+          <select id="durationSelect" class="filter-select" aria-label="Filter by length">
+            <option value="any">Any length</option>
             <option value="short">Under 4 min</option>
             <option value="medium">4 – 20 min</option>
             <option value="long">Over 20 min</option>
@@ -192,61 +143,109 @@
 
       <div id="statusBar" class="status-bar hidden"></div>
 
-      <!-- Featured Hero Showcase -->
-      <section id="heroSection" class="hero-card hidden" aria-label="Featured video"></section>
+      <section id="heroSection" class="hero-card hidden" aria-label="Featured videos"></section>
 
-      <!-- Video Feed Grid -->
+      <section id="continueShelf" class="shelf hidden" aria-label="Continue watching">
+        <div class="shelf-head">
+          <h2 class="shelf-title"><span data-icon="history" data-icon-size="18"></span>Continue watching</h2>
+          <div class="shelf-arrows">
+            <button class="mini-icon-btn" data-shelf-scroll="continueRow" data-dir="-1" aria-label="Scroll left"
+              data-icon="chevLeft" data-icon-size="16"></button>
+            <button class="mini-icon-btn" data-shelf-scroll="continueRow" data-dir="1" aria-label="Scroll right"
+              data-icon="chevRight" data-icon-size="16"></button>
+          </div>
+        </div>
+        <div id="continueRow" class="shelf-row"></div>
+      </section>
+
+      <section id="topShelf" class="shelf hidden" aria-label="Top 10 today">
+        <div class="shelf-head">
+          <h2 class="shelf-title"><span data-icon="flame" data-icon-size="18"></span><span id="topShelfTitle">Top 10
+              today</span></h2>
+          <div class="shelf-arrows">
+            <button class="mini-icon-btn" data-shelf-scroll="topRow" data-dir="-1" aria-label="Scroll left"
+              data-icon="chevLeft" data-icon-size="16"></button>
+            <button class="mini-icon-btn" data-shelf-scroll="topRow" data-dir="1" aria-label="Scroll right"
+              data-icon="chevRight" data-icon-size="16"></button>
+          </div>
+        </div>
+        <div id="topRow" class="shelf-row"></div>
+      </section>
+
+      <h2 id="gridHeading" class="shelf-title grid-heading hidden"></h2>
       <section id="feedView" class="video-grid"></section>
 
-      <!-- Shorts Vertical Feed -->
       <section id="shortsView" class="shorts-view hidden">
         <div id="shortsContainer" class="shorts-container"></div>
       </section>
 
-      <!-- Infinite Scroll Sentinel & Indicator -->
       <div id="scrollSentinel" class="scroll-sentinel hidden">
         <div id="loadingMoreIndicator" class="loading-more hidden">
           <span class="spinner"></span>
           <span>Loading more videos...</span>
         </div>
-        <div id="endOfFeedLabel" class="end-of-feed hidden">You've reached the end of the feed</div>
+        <div id="endOfFeedLabel" class="end-of-feed hidden">You're all caught up</div>
       </div>
     </main>
   </div>
 
-  <!-- Watch Video Modal (Cinema Theater) -->
+  <!-- Phone navigation -->
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <button class="bnav-item active" data-view="home" data-icon="home" data-icon-size="21"><span>Home</span></button>
+    <button class="bnav-item" data-view="shorts" data-icon="bolt" data-icon-size="21"><span>Shorts</span></button>
+    <button class="bnav-item" data-view="later" data-icon="clock" data-icon-size="21"><span>Later</span></button>
+    <button class="bnav-item" data-view="liked" data-icon="heart" data-icon-size="21"><span>Liked</span></button>
+    <button class="bnav-item" data-view="history" data-icon="history" data-icon-size="21"><span>History</span></button>
+  </nav>
+
+  <!-- Player -->
   <div id="watchModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="watchTitle">
     <div class="modal-backdrop" id="watchBackdrop"></div>
     <div class="watch-dialog">
       <div id="watchAmbientGlow" class="watch-ambient-glow" aria-hidden="true"></div>
 
       <div class="watch-top-controls">
-        <button id="minimizeBtn" class="close-btn" title="Minimize to mini-player" aria-label="Minimize player">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <rect x="12" y="12" width="7" height="6" rx="1" fill="currentColor" stroke="none" />
-          </svg>
-        </button>
-        <button id="closeWatchBtn" class="close-btn" aria-label="Close player">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
-        </button>
+        <button id="minimizeBtn" class="close-btn" title="Mini player (i)" aria-label="Mini player" data-icon="mini"
+          data-icon-size="17"></button>
+        <button id="closeWatchBtn" class="close-btn" title="Close (Esc)" aria-label="Close player" data-icon="x"
+          data-icon-size="18"></button>
       </div>
 
       <div class="watch-main">
         <div class="player-shell">
-          <div class="player-wrap">
-            <iframe
-              id="watchPlayer"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              referrerpolicy="strict-origin-when-cross-origin"
-            ></iframe>
+          <div id="playerWrap" class="player-wrap">
+            <iframe id="watchPlayer" title="Video player" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
+        </div>
+
+        <div class="mini-player-bar mini-bar">
+          <div class="mini-player-info" id="miniExpandInfo">
+            <div id="miniTitle" class="mini-title"></div>
+            <div id="miniChannel" class="mini-channel"></div>
+          </div>
+          <div class="mini-player-actions">
+            <button id="miniNextBtn" class="mini-icon-btn" title="Next video" aria-label="Next video" data-icon="next"
+              data-icon-size="16"></button>
+            <button id="miniExpandBtn" class="mini-icon-btn" title="Expand" aria-label="Expand player"
+              data-icon="expand" data-icon-size="16"></button>
+            <button id="miniCloseBtn" class="mini-icon-btn" title="Close" aria-label="Close mini player" data-icon="x"
+              data-icon-size="16"></button>
+          </div>
+        </div>
+
+        <div class="player-tools">
+          <button id="speedBtn" class="tool-pill" title="Playback speed" data-icon="gauge"
+            data-icon-size="15"><span>1x</span></button>
+          <button id="loopBtn" class="tool-pill" title="Repeat this video" data-icon="repeat"
+            data-icon-size="15"><span>Repeat</span></button>
+          <button id="autoplayBtn" class="tool-pill" title="Play the next video automatically" data-icon="next"
+            data-icon-size="15"><span>Autoplay</span></button>
+          <button id="sleepBtn" class="tool-pill" title="Pause automatically after a while" data-icon="moon"
+            data-icon-size="15"><span>Sleep timer</span></button>
+          <button id="fullscreenBtn" class="tool-pill" title="Full screen (f)" data-icon="expand"
+            data-icon-size="15"><span>Full screen</span></button>
         </div>
 
         <h2 id="watchTitle" class="watch-title"></h2>
@@ -254,55 +253,37 @@
         <div class="watch-meta-row">
           <div class="watch-creator">
             <div id="watchAvatar" class="avatar avatar-lg" aria-hidden="true"></div>
-            <div>
-              <div id="watchChannel" class="watch-channel"></div>
+            <div class="watch-creator-text">
+              <button id="watchChannel" class="watch-channel link-btn"></button>
               <div id="watchStats" class="watch-stats"></div>
             </div>
+            <button id="followBtn" class="follow-btn"></button>
           </div>
 
           <div class="watch-actions">
             <button id="likeBtn" class="action-pill"></button>
             <button id="saveLaterBtn" class="action-pill"></button>
-            <button id="addPlaylistBtn" class="action-pill" title="Save to playlist">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="8" y1="6" x2="21" y2="6" />
-                <line x1="8" y1="12" x2="21" y2="12" />
-                <line x1="8" y1="18" x2="15" y2="18" />
-                <line x1="19" y1="15" x2="19" y2="21" />
-                <line x1="16" y1="18" x2="22" y2="18" />
-              </svg>
-              <span>Playlist</span>
-            </button>
-            <button id="shareBtn" class="action-pill" title="Copy YouTube link">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
-                <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
-              </svg>
-              <span>Share</span>
-            </button>
-            <a id="openExternalBtn" class="action-pill" target="_blank" rel="noopener noreferrer" title="Open on YouTube">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 4h6v6" />
-                <path d="M10 14L20 4" />
-                <path d="M19 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
-              </svg>
-              <span>YouTube</span>
-            </a>
+            <button id="addPlaylistBtn" class="action-pill" title="Save to playlist" data-icon="listPlus"
+              data-icon-size="16"><span>Playlist</span></button>
+            <button id="shareBtn" class="action-pill" title="Share" data-icon="share"
+              data-icon-size="16"><span>Share</span></button>
+            <a id="openExternalBtn" class="action-pill" target="_blank" rel="noopener noreferrer"
+              title="Open on YouTube" data-icon="external" data-icon-size="16"><span>YouTube</span></a>
           </div>
         </div>
 
-        <div id="watchDesc" class="watch-desc"></div>
+        <div class="watch-desc-wrap">
+          <div id="watchDesc" class="watch-desc"></div>
+          <button id="descToggleBtn" class="link-btn desc-toggle">Show more</button>
+        </div>
 
-        <!-- Live Comments -->
         <div class="comments-section">
           <div class="comments-header">
             <h3>Comments</h3>
             <span id="commentsCount" class="related-badge">Top</span>
           </div>
           <div id="commentsList" class="comments-list"></div>
+          <button id="moreCommentsBtn" class="btn-secondary more-comments hidden">Show more comments</button>
         </div>
       </div>
 
@@ -316,53 +297,13 @@
     </div>
   </div>
 
-  <!-- Floating Mini-Player -->
-  <div id="miniPlayer" class="mini-player hidden" aria-label="Mini player">
-    <div class="mini-player-video">
-      <iframe
-        id="miniPlayerFrame"
-        title="Mini YouTube player"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
-    </div>
-    <div class="mini-player-bar">
-      <div class="mini-player-info" id="miniExpandInfo">
-        <div id="miniTitle" class="mini-title"></div>
-        <div id="miniChannel" class="mini-channel"></div>
-      </div>
-      <div class="mini-player-actions">
-        <button id="miniExpandBtn" class="mini-icon-btn" title="Expand player" aria-label="Expand player">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="21" y1="3" x2="14" y2="10" />
-            <polyline points="9 21 3 21 3 15" />
-            <line x1="3" y1="21" x2="10" y2="14" />
-          </svg>
-        </button>
-        <button id="miniCloseBtn" class="mini-icon-btn" title="Close mini-player" aria-label="Close mini-player">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Playlist Picker Modal -->
+  <!-- Playlist picker -->
   <div id="playlistModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
     <div class="modal-backdrop" id="playlistBackdrop"></div>
     <div class="api-dialog">
-      <button id="closePlaylistBtn" class="close-btn floating-close" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="6" y1="6" x2="18" y2="18" />
-          <line x1="18" y1="6" x2="6" y2="18" />
-        </svg>
-      </button>
-      <h2 id="playlistModalTitle">Save to Playlist</h2>
+      <button id="closePlaylistBtn" class="close-btn floating-close" aria-label="Close" data-icon="x"
+        data-icon-size="18"></button>
+      <h2 id="playlistModalTitle">Save to playlist</h2>
       <div id="playlistPickerList" class="playlist-picker-list"></div>
       <form id="createPlaylistForm" class="inline-create-form">
         <input id="newPlaylistInput" type="text" placeholder="New playlist name..." maxlength="40" required />
@@ -371,53 +312,55 @@
     </div>
   </div>
 
-  <!-- API Key Modal -->
+  <!-- Shortcuts -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-backdrop" id="helpBackdrop"></div>
+    <div class="api-dialog">
+      <button id="closeHelpBtn" class="close-btn floating-close" aria-label="Close" data-icon="x"
+        data-icon-size="18"></button>
+      <h2 id="helpModalTitle">Keyboard shortcuts</h2>
+      <div class="shortcut-list">
+        <div><kbd>/</kbd><span>Search</span></div>
+        <div><kbd>K</kbd><span>Play / pause</span></div>
+        <div><kbd>J</kbd> <kbd>L</kbd><span>Back / forward 10 seconds</span></div>
+        <div><kbd>M</kbd><span>Mute</span></div>
+        <div><kbd>N</kbd><span>Next video</span></div>
+        <div><kbd>I</kbd><span>Mini player</span></div>
+        <div><kbd>F</kbd><span>Full screen</span></div>
+        <div><kbd>↑</kbd> <kbd>↓</kbd><span>Previous / next Short</span></div>
+        <div><kbd>Esc</kbd><span>Close</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API key -->
   <div id="apiModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
     <div class="modal-backdrop" id="apiBackdrop"></div>
     <div class="api-dialog">
-      <button id="closeApiBtn" class="close-btn floating-close" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="6" y1="6" x2="18" y2="18" />
-          <line x1="18" y1="6" x2="6" y2="18" />
-        </svg>
-      </button>
-
-      <div class="api-icon-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="8" cy="15" r="4" />
-          <path d="M10.8 12.2L20 3" />
-          <path d="M16 7l3 3" />
-          <path d="M19 4l2 2" />
-        </svg>
-      </div>
-
+      <button id="closeApiBtn" class="close-btn floating-close" aria-label="Close" data-icon="x"
+        data-icon-size="18"></button>
+      <div class="api-icon-badge" aria-hidden="true" data-icon="key" data-icon-size="22"></div>
       <h2 id="apiModalTitle">Connect YouTube Data API</h2>
       <p class="api-help">
-        Paste your free YouTube Data API v3 key from Google Cloud Console to unlock
-        real videos, live comments, search, and Shorts. Stored only in your browser.
+        Paste your free YouTube Data API v3 key from Google Cloud Console to load
+        real videos, comments, search and Shorts. It is stored only in this browser.
       </p>
-
       <form id="apiForm">
-        <label class="field-label" for="apiKeyInput">API Key</label>
+        <label class="field-label" for="apiKeyInput">API key</label>
         <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" required />
         <div class="api-actions">
-          <button type="submit" class="btn-primary">Save &amp; Connect</button>
-          <button type="button" id="clearApiBtn" class="btn-secondary">Clear Key</button>
+          <button type="submit" class="btn-primary">Save &amp; connect</button>
+          <button type="button" id="clearApiBtn" class="btn-secondary">Clear key</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Scroll to Top -->
-  <button id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="Scroll to top" title="Back to top">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 15l-6-6-6 6" />
-    </svg>
-  </button>
-
-  <!-- Toast -->
+  <button id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="Back to top" title="Back to top"
+    data-icon="chevUp" data-icon-size="20"></button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
+
 </html>
