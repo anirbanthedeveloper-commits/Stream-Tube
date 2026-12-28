@@ -1,4 +1,6 @@
 const API_BASE = "https://www.googleapis.com/youtube/v3";
+const DEFAULT_API_KEY = "YOUR_RESTRICTED_KEY_HERE";
+
 
 const STORAGE = {
     apiKey: "streamtube_api_key",
@@ -50,7 +52,7 @@ const ICONS = {
 };
 
 const state = {
-    apiKey: localStorage.getItem(STORAGE.apiKey) || "",
+    apiKey: localStorage.getItem(STORAGE.apiKey) || DEFAULT_API_KEY,
     view: "home",
     activePlaylistId: null,
     category: "All",
@@ -190,10 +192,20 @@ function showToast(msg) {
 }
 
 function updateApiIndicator() {
+    const hasDefaultKey = Boolean(DEFAULT_API_KEY && DEFAULT_API_KEY !== "YOUR_RESTRICTED_KEY_HERE");
     const connected = Boolean(state.apiKey);
-    els.apiDot.classList.toggle("connected", connected);
-    els.apiBtnLabel.textContent = connected ? "API Connected" : "Connect API";
+
+    if (els.apiKeyBtn) {
+        els.apiKeyBtn.classList.toggle("hidden", hasDefaultKey);
+    }
+    if (els.apiDot) {
+        els.apiDot.classList.toggle("connected", connected);
+    }
+    if (els.apiBtnLabel) {
+        els.apiBtnLabel.textContent = connected ? "API Connected" : "Connect API";
+    }
 }
+
 
 function updateSidebarCounts() {
     const h = readList(STORAGE.history).length;
