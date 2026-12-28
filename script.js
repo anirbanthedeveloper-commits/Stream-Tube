@@ -1,5 +1,5 @@
 const API_BASE = "https://www.googleapis.com/youtube/v3";
-const DEFAULT_API_KEY = "YOUR_RESTRICTED_KEY_HERE";
+const DEFAULT_API_KEY = "AIzaSyDD5bSAHQx0ClaAA7hLtpi4_kbuyhBMp3k";
 
 
 const STORAGE = {
